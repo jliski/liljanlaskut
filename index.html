@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>Liljan Kertolaskupeli ✨</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Fredoka+One&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --pink: #FF6B9D;
+    --purple: #C084FC;
+    --blue: #60A5FA;
+    --green: #34D399;
+    --yellow: #FBBF24;
+    --orange: #FB923C;
+    --red: #F87171;
+    --bg: #FFF7ED;
+    --text: #1E293B;
+    --text-light: #64748B;
+    --shadow: 0 4px 24px rgba(0,0,0,0.08);
+    --shadow-lg: 0 8px 40px rgba(0,0,0,0.12);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100dvh;
+    overflow-x: hidden;
+  }
+  body::before {
+    content: '';
+    position: fixed; top: -50%; right: -30%;
+    width: 80vw; height: 80vw;
+    background: radial-gradient(circle, rgba(192,132,252,0.12) 0%, transparent 70%);
+    pointer-events: none; z-index: 0;
+  }
+  body::after {
+    content: '';
+    position: fixed; bottom: -40%; left: -20%;
+    width: 70vw; height: 70vw;
+    background: radial-gradient(circle, rgba(96,165,250,0.10) 0%, transparent 70%);
+    pointer-events: none; z-index: 0;
+  }
+  .app {
+    position: relative; z-index: 1;
+    max-width: 460px; margin: 0 auto; padding: 14px;
+    min-height: 100dvh;
+  }
+
+  .header { text-align: center; padding: 18px 0 10px; }
+  .header h1 {
+    font-family: 'Fredoka One', cursive; font-size: 1.75rem;
+    background: linear-gradient(135deg, var(--pink), var(--purple));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  }
+  .header .subtitle { font-size: 0.85rem; color: var(--text-light); margin-top: 2px; }
+
+  .nav {
+    display: flex; gap: 5px; margin: 14px 0;
+    background: white; border-radius: 16px; padding: 5px; box-shadow: var(--shadow);
+  }
+  .nav button {
+    flex: 1; border: none; background: transparent;
+    font-family: 'Nunito', sans-serif; font-weight: 700; font-size: 0.82rem;
+    padding: 10px 2px; border-radius: 12px; cursor: pointer;
+    color: var(--text-light); transition: all 0.25s;
+  }
+  .nav button.active {
+    background: linear-gradient(135deg, var(--pink), var(--purple));
+    color: white; box-shadow: 0 2px 12px rgba(255,107,157,0.3);
+  }
+
+  .screen { display: none; }
+  .screen.active { display: block; animation: fadeIn 0.3s ease; }
+  @keyframes fadeIn { from{opacity:0;transform:translateY(8px)} to{opacity:1;transform:translateY(0)} }
+
+  .card-ui {
+    background: white; border-radius: 20px; padding: 22px 20px;
+    box-shadow: var(--shadow-lg); margin-bottom: 14px;
+  }
+  .card-ui h2 { font-family: 'Fredoka One', cursive; font-size: 1.15rem; margin-bottom: 6px; }
+  .card-ui p.desc { font-size: 0.82rem; color: var(--text-light); margin-bottom: 14px; line-height: 1.4; }
+
+  .table-selector { display: grid; grid-template-columns: repeat(4,1fr); gap: 8px; margin-bottom: 14px; }
+  .table-btn {
+    border: 2.5px solid #E2E8F0; background: white; border-radius: 14px;
+    padding: 13px 4px; font-family: 'Fredoka One', cursive; font-size: 1.25rem;
+    cursor: pointer; transition: all 0.2s; color: var(--text);
+  }
+  .table-btn:hover { transform: scale(1.04); }
+  .table-btn.selected {
+    border-color: var(--purple); background: rgba(192,132,252,0.08);
+    box-shadow: 0 0 0 3px rgba(192,132,252,0.15);
+  }
+  .table-btn .label {
+    display: block; font-family: 'Nunito', sans-serif;
+    font-size: 0.62rem; font-weight: 600; color: var(--text-light); margin-top: 2px;
+  }
+
+  .toggle-label { text-align:center; font-size:0.78rem; color:var(--text-light); margin-top:10px; font-weight:600; }
+  .toggle-row {
+    display: flex; justify-content: center; gap: 8px; margin-top: 6px;
+  }
+  .toggle-row button {
+    border: 2px solid #E2E8F0; background: white; border-radius: 10px;
+    padding: 8px 14px; font-family: 'Nunito', sans-serif; font-weight: 700;
+    font-size: 0.78rem; cursor: pointer; transition: all 0.2s; color: var(--text-light);
+  }
+  .toggle-row button.selected {
+    border-color: var(--blue); background: rgba(96,165,250,0.08); color: var(--blue);
+  }
+
+  .cta {
+    width: 100%; border: none; padding: 15px; border-radius: 16px;
+    font-family: 'Fredoka One', cursive; font-size: 1.15rem; color: white;
+    background: linear-gradient(135deg, var(--pink), var(--purple));
+    box-shadow: 0 4px 20px rgba(255,107,157,0.35);
+    cursor: pointer; transition: all 0.25s; margin-top: 14px;
+  }
+  .cta:hover { transform: translateY(-2px); box-shadow: 0 6px 28px rgba(255,107,157,0.45); }
+  .cta:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+  .cta.alt { background: linear-gradient(135deg, var(--blue), var(--purple)); }
+
+  .dots { display: flex; justify-content: center; gap: 8px; margin-bottom: 18px; flex-wrap: wrap; }
+  .dot { width: 13px; height: 13px; border-radius: 50%; background: #E2E8F0; transition: all 0.3s; }
+  .dot.correct { background: var(--green); box-shadow: 0 0 8px rgba(52,211,153,0.4); }
+  .dot.wrong { background: var(--pink); box-shadow: 0 0 8px rgba(255,107,157,0.4); }
+  .dot.current { background: var(--purple); transform: scale(1.35); box-shadow: 0 0 12px rgba(192,132,252,0.5); }
+
+  /* ── STUDY GRID ── */
+  .study-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 10px; margin-bottom: 16px; }
+  .study-card {
+    background: linear-gradient(145deg, #FFFFFF, #F8FAFC);
+    border: 2.5px solid #E2E8F0; border-radius: 16px;
+    padding: 16px 10px; text-align: center; transition: all 0.3s;
+  }
+  .study-card .problem { font-family: 'Fredoka One', cursive; font-size: 1.2rem; color: var(--text); }
+  .study-card .equals { font-size: 1.5rem; margin: 4px 0; color: var(--text-light); }
+  .study-card .answer {
+    font-family: 'Fredoka One', cursive; font-size: 1.8rem;
+    background: linear-gradient(135deg, var(--purple), var(--pink));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  }
+  .study-timer { text-align:center; font-weight:800; font-size:0.9rem; color:var(--purple); margin-bottom:10px; }
+  .study-timer .big { font-family: 'Fredoka One', cursive; font-size: 2rem; display: block; }
+
+  /* ── OPTIONS (shared for mem+mc) ── */
+  .q-area { text-align: center; margin-bottom: 18px; }
+  .q-area .problem { font-family: 'Fredoka One', cursive; font-size: 2.6rem; color: var(--text); }
+  .q-area .hint { font-size: 0.82rem; color: var(--text-light); margin-top: 4px; }
+  .q-area .label { font-size: 0.85rem; color: var(--text-light); font-weight: 600; margin-bottom: 6px; }
+  .opts { display: grid; grid-template-columns: repeat(2,1fr); gap: 10px; margin-bottom: 12px; }
+  .opt {
+    border: 3px solid #E2E8F0; background: white; border-radius: 18px;
+    padding: 20px 8px; font-family: 'Fredoka One', cursive; font-size: 1.7rem;
+    cursor: pointer; transition: all 0.2s; color: var(--text); text-align: center;
+  }
+  .opt:hover { transform: scale(1.03); border-color: var(--purple); }
+  .opt.chosen-correct {
+    border-color: var(--green); background: rgba(52,211,153,0.12);
+    color: #059669; transform: scale(1.06);
+    box-shadow: 0 0 0 4px rgba(52,211,153,0.2);
+  }
+  .opt.chosen-wrong { border-color: var(--red); background: rgba(248,113,113,0.12); color: #DC2626; }
+  .opt.reveal-correct { border-color: var(--green); background: rgba(52,211,153,0.08); }
+  .opt.disabled { pointer-events: none; }
+
+  .feedback-banner {
+    text-align:center; padding:10px; border-radius:14px;
+    font-weight:800; font-size:0.95rem; margin-bottom:10px;
+    animation: fadeIn 0.25s ease;
+  }
+  .feedback-banner.correct { background: rgba(52,211,153,0.12); color: #059669; }
+  .feedback-banner.wrong { background: rgba(248,113,113,0.12); color: #DC2626; }
+
+  /* ── RESULT ── */
+  .result-card {
+    background: white; border-radius: 24px; padding: 26px 22px;
+    text-align: center; box-shadow: var(--shadow-lg); margin-bottom: 14px;
+  }
+  .result-emoji { font-size: 3.5rem; margin-bottom: 6px; animation: bounce 0.6s ease; }
+  @keyframes bounce { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-12px)} }
+  .result-title { font-family: 'Fredoka One', cursive; font-size: 1.4rem; margin-bottom: 4px; }
+  .result-score { font-size: 0.95rem; color: var(--text-light); font-weight: 600; }
+  .result-detail { margin-top: 16px; text-align: left; }
+  .result-item {
+    display: flex; align-items: center; gap: 10px;
+    padding: 9px 14px; border-radius: 12px; margin-bottom: 5px;
+    font-weight: 700; font-size: 1rem;
+  }
+  .result-item.ok { background: rgba(52,211,153,0.1); color: #059669; }
+  .result-item.fail { background: rgba(255,107,157,0.1); color: #E11D48; }
+
+  /* ── HISTORY ── */
+  .history-card {
+    background: white; border-radius: 24px; padding: 22px;
+    box-shadow: var(--shadow-lg); margin-bottom: 14px;
+  }
+  .history-card h2 { font-family: 'Fredoka One', cursive; font-size: 1.15rem; margin-bottom: 4px; }
+  .history-card .date-range { font-size: 0.78rem; color: var(--text-light); margin-bottom: 14px; font-weight: 600; }
+  .stats-row { display: grid; grid-template-columns: repeat(3,1fr); gap: 8px; margin-bottom: 18px; }
+  .stat-box { background: var(--bg); border-radius: 14px; padding: 12px 6px; text-align: center; }
+  .stat-box .value { font-family: 'Fredoka One', cursive; font-size: 1.5rem; }
+  .stat-box .label { font-size: 0.68rem; color: var(--text-light); font-weight: 700; margin-top: 2px; }
+  .stat-box.green .value { color: var(--green); }
+  .stat-box.purple .value { color: var(--purple); }
+  .stat-box.orange .value { color: var(--orange); }
+  .table-progress-item {
+    display: flex; align-items: center; gap: 10px;
+    padding: 7px 0; border-bottom: 1px solid #F1F5F9;
+  }
+  .table-progress-item:last-child { border-bottom: none; }
+  .tp-label { font-weight: 800; font-size: 0.9rem; min-width: 65px; }
+  .tp-bar-bg { flex:1; height: 10px; background: #F1F5F9; border-radius: 5px; overflow: hidden; }
+  .tp-bar-fill { height: 100%; border-radius: 5px; transition: width 0.5s ease; }
+  .tp-pct { font-weight: 800; font-size: 0.82rem; min-width: 38px; text-align: right; }
+  .session-entry {
+    display: flex; align-items: center; gap: 6px;
+    padding: 7px 0; border-bottom: 1px solid #F1F5F9; font-size: 0.82rem;
+  }
+  .session-entry:last-child { border-bottom: none; }
+  .session-date { color: var(--text-light); font-weight: 600; min-width: 70px; }
+  .session-mode { font-size: 0.75rem; min-width: 22px; }
+  .session-tables { color: var(--text-light); flex: 1; }
+  .session-score { font-weight: 800; padding: 3px 10px; border-radius: 8px; font-size: 0.78rem; }
+  .session-score.great { background: rgba(52,211,153,0.15); color: #059669; }
+  .session-score.good { background: rgba(251,191,36,0.15); color: #D97706; }
+  .session-score.ok { background: rgba(255,107,157,0.15); color: #E11D48; }
+  .streak-banner {
+    background: linear-gradient(135deg, var(--yellow), var(--orange));
+    border-radius: 16px; padding: 14px 18px;
+    display: flex; align-items: center; gap: 12px;
+    margin-bottom: 14px; color: white;
+  }
+  .streak-banner .fire { font-size: 2rem; }
+  .streak-banner .streak-text { font-weight: 800; font-size: 0.9rem; }
+  .streak-banner .streak-days { font-family: 'Fredoka One', cursive; font-size: 1.3rem; }
+  .share-section {
+    background: white; border-radius: 24px; padding: 18px 22px;
+    box-shadow: var(--shadow-lg); text-align: center; margin-bottom: 14px;
+  }
+  .share-section h3 { font-family: 'Fredoka One', cursive; font-size: 1rem; margin-bottom: 6px; }
+  .share-section p { font-size: 0.78rem; color: var(--text-light); }
+  .clear-btn {
+    border: 2px solid #FCA5A5; background: white; color: #EF4444;
+    border-radius: 12px; padding: 10px; font-family: 'Nunito', sans-serif;
+    font-weight: 700; font-size: 0.78rem; cursor: pointer; width: 100%; margin-top: 6px;
+  }
+  .confetti-container {
+    position: fixed; top:0; left:0; width:100%; height:100%;
+    pointer-events:none; z-index:100; overflow:hidden;
+  }
+  .confetti-piece {
+    position: absolute; width:10px; height:10px; top:-10px;
+    animation: confettiFall 2.5s ease-in forwards;
+  }
+  @keyframes confettiFall { 0%{transform:translateY(0) rotate(0);opacity:1} 100%{transform:translateY(100vh) rotate(720deg);opacity:0} }
+  .hidden { display: none !important; }
+
+  .mode-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+  .mode-card {
+    border: 3px solid #E2E8F0; background: white; border-radius: 18px;
+    padding: 16px 10px; text-align: center; cursor: pointer; transition: all 0.2s;
+  }
+  .mode-card:hover { transform: scale(1.02); }
+  .mode-card.selected {
+    border-color: var(--purple); background: rgba(192,132,252,0.06);
+    box-shadow: 0 0 0 3px rgba(192,132,252,0.15);
+  }
+  .mode-card .mode-emoji { font-size: 2rem; margin-bottom: 6px; }
+  .mode-card .mode-name { font-family: 'Fredoka One', cursive; font-size: 1rem; }
+  .mode-card .mode-desc { font-size: 0.7rem; color: var(--text-light); margin-top: 3px; font-weight: 600; line-height: 1.3; }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <div class="header">
+    <h1>Liljan Kertolaskut</h1>
+    <div class="subtitle">Opettele kertolaskut pelaamalla! 🃏</div>
+  </div>
+
+  <div class="nav">
+    <button id="nav-play" class="active" onclick="showScreen('play')">🎮 Pelaa</button>
+    <button id="nav-history" onclick="showScreen('history')">📊 Edistyminen</button>
+  </div>
+
+  <!-- PLAY -->
+  <div id="screen-play" class="screen active">
+    <div class="mode-cards">
+      <div class="mode-card selected" onclick="selectMode('memory',this)">
+        <div class="mode-emoji">🧠</div>
+        <div class="mode-name">Muistipeli</div>
+        <div class="mode-desc">Opettele kortit, sitten vastaa!</div>
+      </div>
+      <div class="mode-card" onclick="selectMode('mc',this)">
+        <div class="mode-emoji">🎯</div>
+        <div class="mode-name">Monivalinta</div>
+        <div class="mode-desc">Valitse oikea vastaus neljästä</div>
+      </div>
+    </div>
+    <div class="table-selector">
+      <button class="table-btn selected" data-table="1" onclick="toggleTable(this)">×1<span class="label">helppo</span></button>
+      <button class="table-btn selected" data-table="2" onclick="toggleTable(this)">×2<span class="label">parilliset</span></button>
+      <button class="table-btn selected" data-table="5" onclick="toggleTable(this)">×5<span class="label">viitosen</span></button>
+      <button class="table-btn selected" data-table="10" onclick="toggleTable(this)">×10<span class="label">kympit</span></button>
+    </div>
+    <div class="toggle-label">Montako laskua kerralla?</div>
+    <div class="toggle-row">
+      <button onclick="setCount(3,this)" class="selected">3</button>
+      <button onclick="setCount(4,this)">4</button>
+      <button onclick="setCount(6,this)">6</button>
+    </div>
+    <button class="cta" style="margin-top:18px" onclick="startGame()">Aloita harjoittelu! 🚀</button>
+  </div>
+
+  <!-- STUDY -->
+  <div id="screen-study" class="screen">
+    <div class="card-ui">
+      <h2>🧠 Opettele nämä laskut!</h2>
+      <p class="desc">Katsele kortteja ja paina vastaukset mieleen. Ajastin laskee, mutta voit myös painaa nappia kun olet valmis!</p>
+      <div id="study-grid" class="study-grid"></div>
+      <div class="study-timer">Aikaa jäljellä: <span class="big" id="study-countdown"></span></div>
+      <button class="cta" onclick="startQuiz()">Olen valmis – testaa! 💪</button>
+    </div>
+  </div>
+
+  <!-- QUIZ (memory + mc share this) -->
+  <div id="screen-quiz" class="screen">
+    <div class="dots" id="quiz-dots"></div>
+    <div class="q-area">
+      <div class="label" id="quiz-label"></div>
+      <div class="problem" id="quiz-problem"></div>
+      <div class="hint" id="quiz-hint"></div>
+    </div>
+    <div class="opts" id="quiz-opts"></div>
+    <div id="quiz-feedback"></div>
+  </div>
+
+  <!-- RESULT -->
+  <div id="screen-result" class="screen">
+    <div class="result-card">
+      <div class="result-emoji" id="result-emoji"></div>
+      <div class="result-title" id="result-title"></div>
+      <div class="result-score" id="result-score"></div>
+      <div class="result-detail" id="result-detail"></div>
+    </div>
+    <button class="cta" onclick="startGame()">Pelaa uudestaan! 🔁</button>
+    <button class="cta alt" style="margin-top:10px" onclick="showScreen('play')">Vaihda asetuksia 🔀</button>
+  </div>
+
+  <!-- HISTORY -->
+  <div id="screen-history" class="screen">
+    <div id="streak-banner" class="streak-banner hidden">
+      <div class="fire">🔥</div>
+      <div><div class="streak-text">Harjoitteluputki!</div><div class="streak-days" id="streak-count"></div></div>
+    </div>
+    <div class="history-card">
+      <h2>Yhteenveto</h2>
+      <div class="date-range" id="history-range"></div>
+      <div class="stats-row">
+        <div class="stat-box green"><div class="value" id="stat-total">0</div><div class="label">Harjoitusta</div></div>
+        <div class="stat-box purple"><div class="value" id="stat-correct">0%</div><div class="label">Oikein</div></div>
+        <div class="stat-box orange"><div class="value" id="stat-best">0</div><div class="label">Paras putki</div></div>
+      </div>
+      <h2 style="margin-bottom:8px">Kertotaulut</h2>
+      <div id="table-progress"></div>
+    </div>
+    <div class="history-card">
+      <h2>Viimeisimmät harjoitukset</h2>
+      <div id="session-log"></div>
+    </div>
+    <div class="share-section">
+      <h3>📱 Näytä edistymisesi!</h3>
+      <p>Ota ruutukaappaus ja lähetä WhatsAppissa isälle tai äidille! 📸</p>
+    </div>
+    <button class="clear-btn" onclick="clearHistory()">🗑️ Tyhjennä historia</button>
+  </div>
+</div>
+
+<script>
+/* ═══ STATE ═══ */
+let gameMode = 'memory';
+let selectedTables = [1, 2, 5, 10];
+let questionCount = 3;
+let questions = [];
+let qIndex = 0;
+let results = [];
+let studyTimer = null;
+
+/* ═══ STORAGE ═══ */
+const SK = 'lilja_history';
+function loadH() { try { return JSON.parse(localStorage.getItem(SK)||'[]'); } catch { return []; } }
+function saveH(h) { localStorage.setItem(SK, JSON.stringify(h)); }
+
+/* ═══ NAV ═══ */
+function showScreen(name) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav button').forEach(b => b.classList.remove('active'));
+  const el = document.getElementById('screen-'+name);
+  if (el) el.classList.add('active');
+  if (['play','study','quiz','result'].includes(name))
+    document.getElementById('nav-play').classList.add('active');
+  else
+    document.getElementById('nav-'+name).classList.add('active');
+  if (name === 'history') renderHistory();
+  if (studyTimer && name !== 'study') { clearInterval(studyTimer); studyTimer = null; }
+}
+
+/* ═══ SETUP ═══ */
+function selectMode(m, el) {
+  gameMode = m;
+  document.querySelectorAll('.mode-card').forEach(c => c.classList.remove('selected'));
+  el.classList.add('selected');
+}
+function toggleTable(btn) {
+  btn.classList.toggle('selected');
+  selectedTables = [...document.querySelectorAll('.table-btn.selected')].map(b => +b.dataset.table);
+}
+function setCount(n, btn) {
+  questionCount = n;
+  document.querySelectorAll('.toggle-row button').forEach(b => b.classList.remove('selected'));
+  btn.classList.add('selected');
+}
+
+/* ═══ QUESTIONS ═══ */
+function shuffle(a) { for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; }
+function genQs() {
+  const pool = [];
+  selectedTables.forEach(t => { for(let i=1;i<=10;i++) pool.push({a:i,b:t}); });
+  return shuffle(pool).slice(0, questionCount);
+}
+function genOpts(q) {
+  const c = q.a * q.b;
+  const s = new Set();
+  [-2,-1,1,2,3].forEach(d => { const v=(q.a+d)*q.b; if(v>0&&v!==c) s.add(v); });
+  [c-2,c-1,c+1,c+2].forEach(v => { if(v>0&&v!==c) s.add(v); });
+  const w = shuffle([...s]).slice(0,3);
+  while(w.length<3){ const r=c+Math.floor(Math.random()*10)-5; if(r>0&&r!==c&&!w.includes(r)) w.push(r); }
+  return shuffle([...w, c]);
+}
+
+/* ═══ START ═══ */
+function startGame() {
+  if (!selectedTables.length) return;
+  questions = genQs();
+  qIndex = 0; results = [];
+  if (gameMode === 'memory') startStudy();
+  else startQuiz();
+}
+
+/* ═══ STUDY PHASE ═══ */
+function startStudy() {
+  showScreen('study');
+  document.getElementById('study-grid').innerHTML = questions.map(q =>
+    `<div class="study-card">
+      <div class="problem">${q.a} × ${q.b}</div>
+      <div class="equals">=</div>
+      <div class="answer">${q.a*q.b}</div>
+    </div>`
+  ).join('');
+  let secs = 5 + questions.length * 3;
+  const el = document.getElementById('study-countdown');
+  el.textContent = secs;
+  if (studyTimer) clearInterval(studyTimer);
+  studyTimer = setInterval(() => {
+    secs--;
+    el.textContent = secs;
+    if (secs <= 0) { clearInterval(studyTimer); studyTimer = null; startQuiz(); }
+  }, 1000);
+}
+
+/* ═══ QUIZ (shared for both modes) ═══ */
+function startQuiz() {
+  if (studyTimer) { clearInterval(studyTimer); studyTimer = null; }
+  qIndex = 0; results = [];
+  showScreen('quiz');
+  renderDots();
+  showQ();
+}
+function renderDots() {
+  document.getElementById('quiz-dots').innerHTML = questions.map((_,i) => {
+    let c = 'dot';
+    if (i < results.length) c += results[i] ? ' correct' : ' wrong';
+    else if (i === qIndex) c += ' current';
+    return `<div class="${c}"></div>`;
+  }).join('');
+}
+function showQ() {
+  const q = questions[qIndex];
+  document.getElementById('quiz-label').textContent = gameMode === 'memory' ? 'Muistatko?' : 'Mikä on…';
+  document.getElementById('quiz-problem').textContent = `${q.a} × ${q.b} = ?`;
+  document.getElementById('quiz-hint').textContent = gameMode === 'memory' ? 'Valitse oikea vastaus! 🤔' : 'Valitse oikea vastaus! 🎯';
+  document.getElementById('quiz-feedback').innerHTML = '';
+  const opts = genOpts(q);
+  document.getElementById('quiz-opts').innerHTML = opts.map(v =>
+    `<button class="opt" onclick="answer(this,${v},${q.a*q.b})">${v}</button>`
+  ).join('');
+}
+function answer(btn, chosen, correct) {
+  const ok = chosen === correct;
+  results.push(ok);
+  document.querySelectorAll('.opt').forEach(b => b.classList.add('disabled'));
+  if (ok) {
+    btn.classList.add('chosen-correct');
+    document.getElementById('quiz-feedback').innerHTML = '<div class="feedback-banner correct">✅ Oikein!</div>';
+  } else {
+    btn.classList.add('chosen-wrong');
+    document.querySelectorAll('.opt').forEach(b => { if(+b.textContent===correct) b.classList.add('reveal-correct'); });
+    document.getElementById('quiz-feedback').innerHTML = `<div class="feedback-banner wrong">❌ Oikea vastaus: ${correct}</div>`;
+  }
+  qIndex++;
+  renderDots();
+  setTimeout(() => {
+    if (qIndex >= questions.length) { saveSess(); showResults(); }
+    else showQ();
+  }, 1300);
+}
+
+/* ═══ SAVE ═══ */
+function saveSess() {
+  const h = loadH();
+  h.push({
+    date: new Date().toISOString(),
+    mode: gameMode,
+    tables: [...selectedTables],
+    questions: questions.map((q,i) => ({a:q.a, b:q.b, correct:results[i]}))
+  });
+  if (h.length > 100) h.splice(0, h.length-100);
+  saveH(h);
+}
+
+/* ═══ RESULTS ═══ */
+function showResults() {
+  const c = results.filter(Boolean).length;
+  const t = results.length;
+  const pct = Math.round(c/t*100);
+  let emoji, title;
+  if (pct===100) { emoji='🌟'; title='Täydellinen!'; launchConfetti(); }
+  else if (pct>=75) { emoji='🎉'; title='Hienosti!'; }
+  else if (pct>=50) { emoji='💪'; title='Hyvä yritys!'; }
+  else { emoji='🤗'; title='Harjoittelu auttaa!'; }
+  document.getElementById('result-emoji').textContent = emoji;
+  document.getElementById('result-title').textContent = title;
+  document.getElementById('result-score').textContent = `${c}/${t} oikein (${pct}%)`;
+  document.getElementById('result-detail').innerHTML = questions.map((q,i) =>
+    `<div class="result-item ${results[i]?'ok':'fail'}"><span>${results[i]?'✅':'❌'}</span>${q.a} × ${q.b} = ${q.a*q.b}</div>`
+  ).join('');
+  showScreen('result');
+}
+
+/* ═══ HISTORY ═══ */
+function renderHistory() {
+  const history = loadH();
+  const noData = '<div style="color:var(--text-light);font-size:0.85rem;text-align:center;padding:12px;">Pelaa ensin, niin näet edistymisesi!</div>';
+  if (!history.length) {
+    document.getElementById('stat-total').textContent = '0';
+    document.getElementById('stat-correct').textContent = '–';
+    document.getElementById('stat-best').textContent = '0';
+    document.getElementById('history-range').textContent = 'Ei vielä harjoituksia';
+    document.getElementById('table-progress').innerHTML = noData;
+    document.getElementById('session-log').innerHTML = '';
+    document.getElementById('streak-banner').classList.add('hidden');
+    return;
+  }
+  document.getElementById('stat-total').textContent = history.length;
+  let tQ=0, tC=0;
+  history.forEach(s => s.questions.forEach(q => { tQ++; if(q.correct) tC++; }));
+  document.getElementById('stat-correct').textContent = Math.round(tC/tQ*100)+'%';
+
+  const streak = calcStreak(history);
+  document.getElementById('stat-best').textContent = streak;
+  if (streak >= 2) {
+    document.getElementById('streak-banner').classList.remove('hidden');
+    document.getElementById('streak-count').textContent = streak + ' päivää peräkkäin!';
+  } else { document.getElementById('streak-banner').classList.add('hidden'); }
+
+  const first = new Date(history[0].date), last = new Date(history[history.length-1].date);
+  document.getElementById('history-range').textContent = fmtD(first)+' – '+fmtD(last);
+
+  const tables=[1,2,5,10], colors={1:'var(--blue)',2:'var(--green)',5:'var(--purple)',10:'var(--orange)'};
+  document.getElementById('table-progress').innerHTML = tables.map(t => {
+    const qs=[]; history.forEach(s => s.questions.filter(q=>q.b===t).forEach(q=>qs.push(q)));
+    if(!qs.length) return `<div class="table-progress-item"><span class="tp-label">×${t}</span><div class="tp-bar-bg"><div class="tp-bar-fill" style="width:0%;background:${colors[t]}"></div></div><span class="tp-pct" style="color:var(--text-light)">–</span></div>`;
+    const r=qs.slice(-20), pct=Math.round(r.filter(q=>q.correct).length/r.length*100);
+    return `<div class="table-progress-item"><span class="tp-label">×${t}</span><div class="tp-bar-bg"><div class="tp-bar-fill" style="width:${pct}%;background:${colors[t]}"></div></div><span class="tp-pct" style="color:${colors[t]}">${pct}%</span></div>`;
+  }).join('');
+
+  const recent = history.slice(-15).reverse();
+  document.getElementById('session-log').innerHTML = recent.map(s => {
+    const c=s.questions.filter(q=>q.correct).length, t=s.questions.length, pct=Math.round(c/t*100);
+    const cls=pct>=80?'great':pct>=50?'good':'ok';
+    const tbls=[...new Set(s.questions.map(q=>q.b))].sort((a,b)=>a-b).map(x=>'×'+x).join(', ');
+    const mi=s.mode==='memory'?'🧠':'🎯';
+    return `<div class="session-entry"><span class="session-date">${fmtD(new Date(s.date))}</span><span class="session-mode">${mi}</span><span class="session-tables">${tbls}</span><span class="session-score ${cls}">${c}/${t}</span></div>`;
+  }).join('');
+}
+function calcStreak(h) {
+  const ds = new Set();
+  h.forEach(s => { const d=new Date(s.date); ds.add(d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')); });
+  const days=[...ds].sort().reverse();
+  if(!days.length) return 0;
+  const now=new Date();
+  const tS=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0')+'-'+String(now.getDate()).padStart(2,'0');
+  const y=new Date(now); y.setDate(y.getDate()-1);
+  const yS=y.getFullYear()+'-'+String(y.getMonth()+1).padStart(2,'0')+'-'+String(y.getDate()).padStart(2,'0');
+  if(days[0]!==tS && days[0]!==yS) return 0;
+  let streak=1;
+  for(let i=1;i<days.length;i++){
+    const p=new Date(days[i-1]),c=new Date(days[i]);
+    if(Math.round((p-c)/864e5)===1) streak++; else break;
+  }
+  return streak;
+}
+function fmtD(d) { return d.getDate()+'.'+(d.getMonth()+1)+'.'+d.getFullYear(); }
+function clearHistory() { if(confirm('Haluatko varmasti tyhjentää kaiken historian?')){ localStorage.removeItem(SK); renderHistory(); } }
+
+/* ═══ CONFETTI ═══ */
+function launchConfetti() {
+  const c=document.createElement('div'); c.className='confetti-container'; document.body.appendChild(c);
+  const cols=['#FF6B9D','#C084FC','#60A5FA','#34D399','#FBBF24','#FB923C'];
+  for(let i=0;i<45;i++){
+    const p=document.createElement('div'); p.className='confetti-piece';
+    p.style.left=Math.random()*100+'%';
+    p.style.background=cols[Math.floor(Math.random()*cols.length)];
+    p.style.animationDelay=Math.random()*1.2+'s';
+    p.style.borderRadius=Math.random()>0.5?'50%':'2px';
+    p.style.width=(6+Math.random()*8)+'px';
+    p.style.height=(6+Math.random()*8)+'px';
+    c.appendChild(p);
+  }
+  setTimeout(()=>c.remove(),4000);
+}
+</script>
+</body>
+</html>
